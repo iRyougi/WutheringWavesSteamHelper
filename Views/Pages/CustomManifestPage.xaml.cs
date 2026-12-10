@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Specialized;
 using Windows.ApplicationModel.DataTransfer;
@@ -505,6 +505,10 @@ public sealed partial class CustomManifestPage : Page
 
             // 同步保存当前配置（与鸣潮页一致的隐式保存语义）
             PersistCurrentPreset();
+
+            // 3.0.1：ACF 同样声明了共享运行库仓库，检查 Steam 是否会卡在安装脚本
+            await CommonRedistFixer.RunAsync(XamlRoot, libraryPath, "[自定义页]");
+
             _logService.AddLog("[自定义页][完成] ACF 与占位 EXE 已就绪，请重启 Steam。");
 
             await ShowInfoAsync($"配置生成成功！\n\n占位 EXE 已就绪：{exeFileName}\n\n请重启 Steam 客户端，然后在库中找到「{displayName}」。");

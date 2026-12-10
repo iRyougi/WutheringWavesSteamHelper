@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="WetheringWavesSteamHelper_WinUI.Views.Pages.WutheringWavesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -118,6 +118,10 @@
                         Content="复制启动命令到剪贴板"
                         HorizontalAlignment="Stretch"
                         Click="CopyCommand_Click"/>
+                <Button x:Name="btnFixInstallScript"
+                        Content="修复 Steam 卡在「正在运行安装脚本」"
+                        HorizontalAlignment="Stretch"
+                        Click="FixInstallScript_Click"/>
                 <Button x:Name="btnOpenLauncher"
                         Content="打开官方启动器"
                         HorizontalAlignment="Stretch"

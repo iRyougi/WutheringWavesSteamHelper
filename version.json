@@ -1,8 +1,8 @@
 {
-  "version": "3.0.0",
-  "releaseDate": "2026-11-12",
-  "availableAfter": "2026-11-13T15:00:00+08:00",
-  "message": "适配鸣潮 3.8：Steam 版改为官方启动器后，生成配置时改为创建占位 launcher.exe，修复 Steam 启动提示找不到 launcher.exe 的问题。老用户请在鸣潮页重新点击「生成」并重启 Steam",
+  "version": "3.0.1",
+  "releaseDate": "2026-12-10",
+  "availableAfter": "2026-12-10T00:00:00+08:00",
+  "message": "修复 Steam 启动鸣潮时一直卡在「正在运行安装脚本（Microsoft VC Redistributable）」。已卡住的用户：在 Steam 中取消启动，在鸣潮页点击「修复 Steam 卡在「正在运行安装脚本」」并允许管理员权限，然后完全退出并重启 Steam",
   "downloadUrl": {
     "domestic": "https://pan.baidu.com/s/1ME9K0eUarabvG81FpWe7RA?pwd=kafu",
     "global": "https://github.com/iRyougi/WutheringWavesSteamHelper/releases/latest"
