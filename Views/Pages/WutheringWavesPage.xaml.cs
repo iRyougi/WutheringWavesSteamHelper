@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Specialized;
 using Windows.Storage.Pickers;
@@ -366,6 +366,10 @@ public sealed partial class WutheringWavesPage : Page
             }
 
             SaveSettings();
+
+            // 3.0.1：Steam 运行库升级后会卡在「正在运行安装脚本」，生成时一并检查
+            await CommonRedistFixer.RunAsync(XamlRoot, libraryPath);
+
             _logService.AddLog("[完成] 全部操作已完成，请重启 Steam。");
 
             await ShowInfoAsync("配置生成成功！\n\n请重启 Steam 客户端，然后在库中找到「Wuthering Waves」并启动。");
@@ -378,6 +382,28 @@ public sealed partial class WutheringWavesPage : Page
         finally
         {
             btnGenerate.IsEnabled = true;
+        }
+    }
+
+    private async void FixInstallScript_Click(object sender, RoutedEventArgs e)
+    {
+        btnFixInstallScript.IsEnabled = false;
+        try
+        {
+            var outcome = await CommonRedistFixer.RunAsync(XamlRoot, _settings.SteamLibraryPath);
+            var message = outcome switch
+            {
+                CommonRedistFixer.Outcome.Fixed => "已修复。请完全退出并重启 Steam 后再启动鸣潮。",
+                CommonRedistFixer.Outcome.NothingToFix => "Steam 的 VC++ 安装脚本均已标记完成，无需修复。\n\n若仍卡住，请完全退出并重启 Steam 再试。",
+                CommonRedistFixer.Outcome.MissingRuntime => "系统中尚未安装对应版本的 VC++ 运行库，请让 Steam 完成安装，\n或从微软官网安装最新 VC++ 2015-2022 运行库后再点此修复。",
+                CommonRedistFixer.Outcome.Failed => "修复失败，详见日志。",
+                _ => null,
+            };
+            if (message != null) await ShowInfoAsync(message);
+        }
+        finally
+        {
+            btnFixInstallScript.IsEnabled = true;
         }
     }
 
